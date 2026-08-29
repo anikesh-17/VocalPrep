@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+/* Dark mode scrollbars */
+.dark ::-webkit-scrollbar-track {
+  background: #1a2035;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3b4a6b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+}
+
+@layer components {
+  .vp-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .vp-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           bg-gradient-to-r from-blue-600 to-indigo-600
+           px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25
+           transition-all duration-200 ease-out
+           hover:from-blue-500 hover:to-indigo-500 hover:shadow-blue-500/40 hover:-translate-y-0.5
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2
+           focus-visible:ring-offset-slate-50;
+  }
+
+  .vp-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           border border-slate-300 bg-white/80 backdrop-blur
+           px-6 py-3 text-sm font-semibold text-slate-800
+           transition-all duration-200 ease-out
+           hover:border-slate-400 hover:bg-white hover:-translate-y-0.5 hover:shadow-md
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2
+           focus-visible:ring-offset-slate-50;
+  }
+
+  .vp-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white
+           shadow-sm transition-all duration-300 ease-out
+           hover:shadow-xl hover:border-slate-300 hover:-translate-y-1;
+  }
+
+  .vp-section {
+    @apply py-20 sm:py-24;
+  }
+
+  .vp-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full
+           border border-slate-200 bg-white/80 backdrop-blur
+           px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-600;
+  }
+}
+
+@layer utilities {
+  .vp-text-gradient {
+    @apply bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent;
+  }
+
+  .vp-bg-mesh {
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(at 20% 0%, rgba(59, 130, 246, 0.10) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(99, 102, 241, 0.05) 0px, transparent 50%);
+  }
+}
+
+/* Subtle reveal on mount */
+@keyframes vp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vp-fade-up {
+  animation: vp-fade-up 0.6s ease-out both;
+}

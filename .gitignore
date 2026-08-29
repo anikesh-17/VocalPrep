@@ -1,0 +1,181 @@
+# ──────────────────────────────────────────────────────────────────────
+# VocalPrep — Root .gitignore
+# ──────────────────────────────────────────────────────────────────────
+# Protects both the React/Vite frontend and the Python/FastAPI backend
+# from accidentally publishing secrets, build output, and dev artifacts.
+# ──────────────────────────────────────────────────────────────────────
+
+# ─── Environment / secrets ────────────────────────────────────────────
+# Real environment files must never be committed.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Explicitly ignore backend .env (defense in depth)
+backend/.env
+backend/.env.local
+backend/.env.production
+backend/.env.development
+backend/.env.test
+
+# Ignore frontend .env variants
+frontend/.env
+frontend/.env.local
+frontend/.env.development
+frontend/.env.production
+frontend/.env.test
+
+# ─── Node / Frontend ──────────────────────────────────────────────────
+node_modules/
+/frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-junit.xml
+
+# Frontend build output
+dist/
+/frontend/dist/
+build/
+.vite/
+*.local
+
+# ─── Python / Backend ─────────────────────────────────────────────────
+__pycache__/
+*/__pycache__/
+
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+.venv.bak/
+backend/venv/
+backend/.venv/
+backend/env/
+backend/ENV/
+
+# Test / coverage / lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.cache
+.nox/
+*.cover
+
+# ─── Logs ─────────────────────────────────────────────────────────────
+*.log
+logs/
+backend/logs/
+
+# ─── OS files ─────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Thumbs.db:encryptable
+desktop.ini
+
+# ─── IDE / editor ─────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.fuse_hidden*
+.fuse_hidden
+.session.xml
+*.sublime-project
+*.sublime-workspace
+
+# ─── Claude / local AI tooling ────────────────────────────────────────
+.claude/
+.claude.local/
+
+# ─── Temporary / backup files ────────────────────────────────────────
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.patch
+*.diff
+
+# ─── Local databases / runtime data ──────────────────────────────────
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db
+*.db-journal
+*.pid
+*.seed
+*.pid.lock
+
+# ─── Generated / cache artifacts ─────────────────────────────────────
+*.generated.*
+*.cache
+.cache/
+.pyc
+.mypy_cache/
+.eslintcache
+.parcel-cache/
+.turbo/
+.next/
+.nuxt/
+.svelte-kit/
+.remix/
+
+# ─── Test output / dumps ──────────────────────────────────────────────
+mt_test.json
+
+# ─── Uploads / recordings (local dev) ────────────────────────────────
+uploads/
+recordings/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+!frontend/public/audio/**
+!frontend/public/audio/*/**
+
+# Allow bundled static audio assets under frontend/public/audio
+# (the rule above already carves them out — kept explicit for clarity)
